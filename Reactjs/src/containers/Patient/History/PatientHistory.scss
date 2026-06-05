@@ -1,0 +1,157 @@
+.patient-history-container {
+    padding-top: 30px;
+    background-color: #f8fafc;
+    /* Màu nền nhẹ nhàng, sang trọng */
+    min-height: 100vh;
+
+    .title {
+        /* Bỏ font-family để đồng bộ với font chung của toàn website */
+        font-size: 28px;
+        font-weight: 800;
+        color: #2d3436;
+        text-transform: uppercase;
+        margin-top: 0;
+        /* Quan trọng: Xóa khoảng trắng thừa nếu bạn dùng thẻ H1, H2, H3 */
+        margin-bottom: 40px;
+        text-align: center;
+        letter-spacing: 2px;
+        position: relative;
+        line-height: 1.2;
+        /* Cố định chiều cao dòng để không bị lệch */
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            border-radius: 2px;
+        }
+    }
+
+    .input-group {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+        overflow: hidden;
+
+        input {
+            height: 45px;
+            border: 1px solid #ced4da;
+
+            &:focus {
+                box-shadow: none;
+                border-color: #0071ba;
+            }
+        }
+
+        .btn-primary {
+            background-color: #0071ba;
+            border: none;
+            padding: 0 25px;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background-color: #005a96;
+                transform: scale(1.02);
+            }
+        }
+    }
+
+    .patient-info-section {
+        background-color: #f8f9fa;
+        border-left: 5px solid #0071ba !important;
+        border-radius: 8px;
+
+        h5 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            i {
+                color: #0071ba;
+            }
+        }
+
+        .row {
+            div {
+                margin-bottom: 8px;
+                font-size: 15px;
+                color: #555;
+
+                b {
+                    color: #000;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+    .table-history {
+        margin-top: 20px;
+
+        table {
+            border-radius: 8px;
+            overflow: hidden;
+
+            thead {
+                tr {
+                    th {
+                        background-color: #0071ba;
+                        color: white;
+                        border: none;
+                        text-align: center;
+                        vertical-align: middle;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+            tbody {
+                tr {
+                    &:hover {
+                        background-color: #f1f8ff;
+                    }
+
+                    td {
+                        vertical-align: middle;
+                        color: #444;
+                        padding: 12px;
+
+                        &:nth-child(1),
+                        &:nth-child(2) {
+                            text-align: center;
+                            width: 150px;
+                        }
+
+                        &:nth-child(3) {
+                            width: 200px;
+                            font-weight: 500;
+                        }
+
+                        &.text-muted {
+                            font-style: italic;
+                            padding: 40px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Responsive cho màn hình nhỏ
+@media (max-width: 768px) {
+    .patient-history-container {
+        .col-5 {
+            width: 100% !important;
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+}

@@ -1,0 +1,138 @@
+.header-container {
+    height: 60px;
+    background: linear-gradient(90deg, #184c78 0%, #2980b9 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    color: white;
+    position: relative;
+    z-index: 100;
+
+    .header-tabs-container {
+        height: 100%;
+        display: flex;
+        align-items: center;
+
+        // Đây là chỗ quan trọng: Nhắm vào bất kỳ thẻ ul nào bên trong Navigator
+        .navigator {
+            display: flex;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            // Các mục menu chính (Hệ thống, Kế hoạch, v.v.)
+            &>li,
+            .menu-item {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                padding: 0 15px;
+                cursor: pointer;
+                transition: all 0.3s;
+                border-bottom: 3px solid transparent;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                    border-bottom: 3px solid #f39c12;
+
+                    // Hiện menu con khi hover cha
+                    &>.sub-menu,
+                    &>ul {
+                        display: block !important;
+                    }
+                }
+
+                // MENU CON (Dropdown)
+                .sub-menu,
+                ul {
+                    display: none; // Mặc định ẩn
+                    position: absolute;
+                    top: 100%; // Nằm ngay dưới mí thanh header
+                    left: 0;
+                    background-color: #ffffff;
+                    min-width: 230px;
+                    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+                    padding: 10px 0;
+                    border-radius: 0 0 8px 8px;
+                    z-index: 1000;
+                    margin: 0;
+
+                    // CÂY CẦU TÀNG HÌNH: Quan trọng nhất để không bị mất hover
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: -15px; // Nối ngược lên trên 15px
+                        left: 0;
+                        width: 100%;
+                        height: 15px;
+                        background: transparent;
+                    }
+
+                    li {
+                        list-style: none;
+
+                        a {
+                            display: block;
+                            padding: 10px 20px;
+                            color: #333;
+                            text-decoration: none;
+                            font-size: 14px;
+                            font-weight: 500;
+                            transition: all 0.2s;
+                            border-left: 3px solid transparent;
+
+                            &:hover {
+                                background-color: #f8f9fa;
+                                color: #2980b9;
+                                border-left: 3px solid #2980b9;
+                                padding-left: 25px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .right-content {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        .welcome {
+            font-size: 14px;
+            color: #eee;
+        }
+
+        .languages {
+            display: flex;
+            gap: 10px;
+
+            span {
+                cursor: pointer;
+                font-size: 13px;
+                opacity: 0.6;
+
+                &.active {
+                    opacity: 1;
+                    color: #f39c12;
+                    font-weight: bold;
+                }
+            }
+        }
+
+        .btn-logout {
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+
+            &:hover {
+                color: #ff6b6b;
+            }
+        }
+    }
+}

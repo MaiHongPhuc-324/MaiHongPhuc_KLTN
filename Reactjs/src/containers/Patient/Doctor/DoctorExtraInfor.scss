@@ -1,0 +1,32 @@
+.doctor-extra-infor-container {
+    padding-left: 15px;
+
+    .content-up {
+        margin-bottom: 10px;
+
+        .text-address {
+            text-transform: uppercase;
+            color: #666; // Màu xám nhẹ cho chuyên nghiệp
+            font-size: 13px;
+        }
+
+        .name-clinic {
+            padding: 5px 0;
+            font-weight: 700;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .detail-address {
+            font-weight: 400;
+            color: #333;
+            font-size: 14px;
+        }
+    }
+
+    // Phần content-down đã trống trong JS nên SCSS này không cần thiết
+    // Tuy nhiên giữ lại khung để đảm bảo layout không bị vỡ
+    .content-down {
+        display: none;
+    }
+}

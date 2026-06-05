@@ -1,0 +1,115 @@
+// Khối bao quanh toàn bộ phần cẩm nang
+.section-share.section-handbook {
+    background-color: #f8f9fa; // Màu nền nhẹ giúp phân biệt với các phần khác (tùy chỉnh)
+    padding: 30px 0; // Khoảng cách trên và dưới của phần này
+
+    .section-container {
+        margin: 0 100px; // Căn lề hai bên giúp nội dung tập trung ở giữa
+
+        // Phần Header (Tiêu đề "Cẩm nang" và nút "Xem thêm")
+        .section-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .title-section {
+                font-size: 22px;
+                font-weight: 600;
+                color: #333;
+            }
+
+            .btn-section {
+                padding: 10px 15px;
+                border: none;
+                outline: none;
+                background-color: #ebebeb;
+                color: #333;
+                cursor: pointer;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+
+                &:hover {
+                    background-color: #d4d4d4;
+                }
+            }
+        }
+
+        // Phần Body chứa Slider
+        .section-body {
+            .slick-slider {
+                margin: 0 -10px; // Bù khoảng lề cho các item bên trong
+            }
+
+            // Tùy chỉnh mỗi ô cẩm nang (item)
+            .section-customize.handbook-child {
+                padding: 0 10px; // Tạo khoảng cách giữa các ô
+                cursor: pointer;
+                outline: none;
+                transition: transform 0.3s ease;
+
+                &:hover {
+                    transform: translateY(-5px); // Hiệu ứng nảy lên nhẹ khi di chuột vào
+
+                    .handbook-name {
+                        color: #45c3d2; // Màu xanh BookingCare khi di chuột
+                    }
+                }
+
+                // Tùy chỉnh khung ảnh
+                .bg-image.section-handbook {
+                    width: 100%;
+                    height: 200px; // Độ cao cố định để các ô bằng nhau
+                    background-position: center center;
+                    background-repeat: no-repeat;
+                    background-size: cover; // Ảnh phủ kín khung mà không bị méo
+                    background-color: #eee; // Màu nền khi ảnh chưa tải xong
+                }
+
+                // Tùy chỉnh tên cẩm nang
+                .handbook-name {
+                    margin-top: 15px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #333;
+                    line-height: 1.4;
+                    transition: color 0.3s ease;
+
+                    // Cắt chữ nếu tiêu đề quá dài (tối đa 2 dòng)
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+    }
+}
+
+// Responsive cho thiết bị di động và tablet
+@media (max-width: 992px) {
+    .section-share.section-handbook {
+        .section-container {
+            margin: 0 30px;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .section-share.section-handbook {
+        .section-container {
+            margin: 0 15px;
+
+            .section-header {
+                .title-section {
+                    font-size: 18px;
+                }
+            }
+
+            .section-body .section-customize.handbook-child .bg-image.section-handbook {
+                height: 160px;
+            }
+        }
+    }
+}

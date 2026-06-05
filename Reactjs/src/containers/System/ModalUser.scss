@@ -1,0 +1,129 @@
+.modal-user-container {
+    .modal-content {
+        border-radius: 20px;
+        border: none;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-user-content {
+        font-family: 'Inter', sans-serif;
+
+        // Header rực rỡ
+        .modal-user-header {
+            padding: 20px 25px;
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+
+            .title {
+                font-size: 20px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+
+            .btn-close {
+                cursor: pointer;
+                font-size: 20px;
+                opacity: 0.8;
+                transition: 0.3s;
+
+                &:hover {
+                    opacity: 1;
+                    transform: rotate(90deg);
+                }
+            }
+        }
+
+        // Body phân chia khoa học
+        .modal-user-body {
+            padding: 30px 25px;
+            background-color: #ffffff;
+
+            .form-group {
+                margin-bottom: 20px;
+
+                label {
+                    display: block;
+                    font-weight: 600;
+                    color: #475569;
+                    margin-bottom: 8px;
+                    font-size: 14px;
+                }
+
+                .form-control {
+                    height: 45px;
+                    border-radius: 10px;
+                    border: 1.5px solid #e2e8f0;
+                    padding: 10px 15px;
+                    font-size: 15px;
+                    transition: all 0.3s ease;
+
+                    &:focus {
+                        border-color: #6dd5ed;
+                        box-shadow: 0 0 0 4px rgba(109, 213, 237, 0.15);
+                        outline: none;
+                    }
+
+                    &::placeholder {
+                        color: #cbd5e1;
+                    }
+                }
+            }
+        }
+
+        // Footer nút bấm sang trọng
+        .modal-user-footer {
+            padding: 20px 25px;
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-top: 1px solid #f1f5f9;
+
+            button {
+                padding: 10px 25px;
+                border-radius: 10px;
+                font-weight: 600;
+                font-size: 15px;
+                transition: all 0.3s;
+            }
+
+            .btn-add {
+                background: linear-gradient(45deg, #2193b0, #6dd5ed);
+                color: white;
+                border: none;
+                box-shadow: 0 4px 12px rgba(33, 147, 176, 0.3);
+
+                &:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 15px rgba(33, 147, 176, 0.4);
+                }
+            }
+
+            .btn-close-modal {
+                background-color: #e2e8f0;
+                color: #475569;
+                border: none;
+
+                &:hover {
+                    background-color: #cbd5e1;
+                    color: #1e293b;
+                }
+            }
+        }
+    }
+}
+
+// Responsive cho Mobile
+@media (max-width: 576px) {
+    .modal-user-container {
+        .col-6 {
+            width: 100%;
+        }
+
+        // Chuyển thành 1 cột trên điện thoại
+    }
+}

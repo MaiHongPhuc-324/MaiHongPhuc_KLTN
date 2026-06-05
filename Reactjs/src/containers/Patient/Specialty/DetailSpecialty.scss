@@ -1,0 +1,105 @@
+.detail-specialty-container {
+    .description-specialty {
+        background-color: white !important;
+        padding: 15px; // Tăng nhẹ padding cho thoáng
+        margin: 15px 0;
+        border-radius: 8px; // Bo góc cho đồng bộ với card bác sĩ
+
+        h1,
+        h2,
+        h3 {
+            font-size: 18px; // Tăng nhẹ size tiêu đề
+            font-weight: 600;
+            color: #2980b9; // Thêm chút màu sắc cho chuyên nghiệp
+        }
+    }
+
+    // ĐÃ XÓA/ẨN PHẦN SEARCH LOCATION ĐỂ CHIẾM ÍT DIỆN TÍCH
+    .search-sp-doctor {
+        display: none;
+    }
+
+    .detail-specialty-body {
+        padding: 0 100px;
+        background-color: #eee;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 30px; // Thêm khoảng trống dưới cùng
+    }
+
+    .each-doctor {
+        display: flex;
+        width: 100%;
+        min-height: 250px; // Giảm nhẹ vì đã ẩn bớt thông tin
+        margin: 15px 0;
+        padding: 15px;
+        background-color: #fff;
+        box-shadow: 0 1px 6px #20212447;
+        border-radius: 8px;
+
+        .dt-content-left {
+            width: 50%;
+            border-right: 1px solid #ddd;
+
+            .profile-doctor-container {
+                .down {
+                    padding: 5px;
+                }
+            }
+        }
+
+        .dt-content-right {
+            width: 50%;
+            padding: 0 10px;
+
+            .doctor-schedule {
+                .doctor-schedule-container {
+                    border-right: unset !important;
+                }
+            }
+
+            /* PHẦN CHỈNH SỬA ĐỂ ẨN GIÁ KHÁM */
+            .doctor-extra-infor {
+                border-top: 1px solid #ddd;
+                margin-top: 10px;
+                padding-top: 10px;
+
+                .doctor-extra-infor-container {
+                    padding-left: 0 !important;
+
+                    // ẨN CÁC THÀNH PHẦN LIÊN QUAN ĐẾN GIÁ
+                    .price,
+                    .detail-address,
+                    .payment,
+                    .note {
+                        display: none !important;
+                    }
+
+                    // ẨN NÚT "XEM CHI TIẾT" GIÁ LUÔN NẾU CẦN
+                    span[style*="cursor: pointer"] {
+                        display: none !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Responsive cho màn hình nhỏ
+@media (max-width: 1024px) {
+    .detail-specialty-container {
+        .detail-specialty-body {
+            padding: 0 20px;
+        }
+
+        .each-doctor {
+            flex-direction: column;
+
+            .dt-content-left,
+            .dt-content-right {
+                width: 100%;
+                border-right: none;
+            }
+        }
+    }
+}

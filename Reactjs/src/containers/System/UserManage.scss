@@ -1,0 +1,139 @@
+.users-container {
+    padding: 30px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    /* Thêm font fallback chuẩn xác hơn */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+    .title {
+        /* Bắt buộc kế thừa font từ container để không bị thẻ H1/H2 đè */
+        font-family: inherit;
+        font-size: 28px;
+        font-weight: 800;
+        color: #2d3436;
+        text-transform: uppercase;
+        margin: 0 0 40px 0;
+        /* Reset margin trên, giữ margin dưới */
+        text-align: center;
+        letter-spacing: 2px;
+        position: relative;
+        line-height: 1.2;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            border-radius: 2px;
+        }
+    }
+
+    // Nút "Add new users" phong cách rực rỡ
+    .btn-add-user {
+        background: linear-gradient(45deg, #2193b0, #6dd5ed);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 50px; // Bo tròn hẳn
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(109, 213, 237, 0.4);
+        transition: all 0.3s ease;
+        margin-bottom: 25px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        &:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(109, 213, 237, 0.6);
+            background: linear-gradient(45deg, #6dd5ed, #2193b0);
+        }
+
+        i {
+            font-size: 16px;
+        }
+    }
+
+    .users-table {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px); // Hiệu ứng kính mờ (Glassmorphism)
+        border-radius: 20px;
+        padding: 10px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        overflow: hidden;
+
+        #customers {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+
+            th {
+                background: #f8f9fa;
+                color: #636e72;
+                font-weight: 700;
+                text-align: left;
+                padding: 20px;
+                font-size: 14px;
+                border-bottom: 2px solid #edf2f7;
+            }
+
+            td {
+                padding: 18px 20px;
+                color: #2d3436;
+                font-size: 15px;
+                border-bottom: 1px solid #f1f2f6;
+                transition: all 0.2s ease;
+            }
+
+            tr {
+                &:last-child td {
+                    border-bottom: none;
+                }
+
+                &:hover td {
+                    background-color: #f0f3f7;
+                    color: #0984e3; // Đổi màu chữ khi hover dòng
+                }
+            }
+
+            // Cột Actions với các nút icon hiện đại
+            .btn-edit {
+                width: 35px;
+                height: 35px;
+                border-radius: 10px;
+                border: none;
+                background: #fff9db;
+                color: #fab005;
+                margin-right: 10px;
+                transition: 0.3s;
+
+                &:hover {
+                    background: #fab005;
+                    color: white;
+                    transform: rotate(15deg);
+                }
+            }
+
+            .btn-delete {
+                width: 35px;
+                height: 35px;
+                border-radius: 10px;
+                border: none;
+                background: #fff5f5;
+                color: #ff6b6b;
+                transition: 0.3s;
+
+                &:hover {
+                    background: #ff6b6b;
+                    color: white;
+                    transform: translateY(-3px);
+                }
+            }
+        }
+    }
+}

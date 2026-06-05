@@ -1,0 +1,132 @@
+.manage-doctor-container {
+    padding: 20px 60px;
+    background-color: #f5f7fb; // Nền nhạt để làm nổi bật các khối nội dung
+    min-height: 100vh;
+
+    .manage-doctor-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #2d3436;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        text-align: center;
+        letter-spacing: 2px;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            border-radius: 2px;
+        }
+    }
+
+    // Các khối nội dung chính
+    .more-infor,
+    .more-infor-extra,
+    .manage-doctor-editor {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        margin-bottom: 25px;
+    }
+
+    // Phần chọn bác sĩ và giới thiệu
+    .more-infor {
+        display: flex;
+        gap: 25px;
+
+        .content-left {
+            width: 40%;
+        }
+
+        .content-right {
+            width: 60%;
+
+            textarea {
+                height: 38px; // Khớp với chiều cao của React-Select
+                border-radius: 4px;
+                border: 1px solid #ccc;
+                padding: 6px 12px;
+                resize: none;
+                transition: border-color 0.2s;
+
+                &:focus {
+                    border-color: #2684ff;
+                    box-shadow: 0 0 0 1px #2684ff;
+                    outline: none;
+                }
+            }
+        }
+    }
+
+    // Định dạng label chung
+    label {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    // Phần Editor Markdown
+    .manage-doctor-editor {
+        border: 1px solid #ddd;
+        padding: 10px;
+
+        .rc-md-editor {
+            border: none;
+        }
+    }
+
+    // Nút bấm
+    .save-content-doctor,
+    .create-content-doctor {
+        display: block;
+        width: 200px;
+        margin: 30px auto;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+    }
+
+    .create-content-doctor {
+        background-color: #3498db;
+        color: white;
+    }
+
+    .save-content-doctor {
+        background-color: #f39c12;
+        color: white;
+    }
+}
+
+// Mobile responsive cơ bản
+@media (max-width: 768px) {
+    .manage-doctor-container {
+        padding: 15px;
+
+        .more-infor {
+            flex-direction: column;
+
+            .content-left,
+            .content-right {
+                width: 100%;
+            }
+        }
+    }
+}

@@ -1,0 +1,63 @@
+// Khối bao quanh toàn bộ phần Chuyên khoa
+.section-share.section-specialty {
+    background-color: #ffffff;
+    padding: 30px 0 40px 0; // Nới rộng padding dưới để khung xám bao trùm hết chữ
+    height: auto;
+
+    .section-container {
+        margin: 0 100px;
+
+        .section-header {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .title-section {
+                font-size: 22px;
+                font-weight: 600;
+                color: #333;
+            }
+        }
+
+        .section-body {
+            .slick-slider {
+                margin: 0 -10px;
+            }
+
+            .section-customize {
+                padding: 0 10px;
+                outline: none;
+                cursor: pointer;
+
+                &:hover {
+                    transform: translateY(-5px);
+                    transition: all 0.3s ease;
+
+                    .specialty-name {
+                        color: #45c3d2;
+                    }
+                }
+
+                .bg-image.section-specialty {
+                    width: 100%;
+                    height: 200px; // Cho ảnh nở rộng xuống như Handbook
+                    background-position: center center;
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                    background-color: #eee;
+                    border-radius: 4px;
+                }
+
+                .specialty-name {
+                    margin-top: 15px; // Đẩy chữ xuống dưới ảnh cho cân đối
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #333;
+                    text-align: center; // Chuyên khoa thường căn giữa sẽ đẹp hơn
+                    display: block;
+                }
+            }
+        }
+    }
+}

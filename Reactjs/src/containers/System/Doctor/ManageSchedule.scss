@@ -1,0 +1,99 @@
+.manage-schedule-container {
+    padding: 20px 0;
+    background-color: #f5f7fb; // Đồng bộ màu nền với các trang quản lý khác
+    min-height: 100vh;
+
+    .m-s-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #2d3436;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        text-align: center;
+        letter-spacing: 2px;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            border-radius: 2px;
+        }
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+        label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+            display: block;
+        }
+    }
+
+    // Phần chọn khung giờ
+    .pick-hour-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px; // Khoảng cách giữa các nút
+        margin-top: 30px;
+        margin-bottom: 30px;
+
+        .btn-schedule {
+            border: 1px solid #ddd;
+            background: #fff;
+            padding: 8px 20px;
+            min-width: 120px;
+            border-radius: 5px;
+            color: #333;
+            transition: all 0.2s ease;
+            font-weight: 500;
+
+            &:hover {
+                background-color: #e9ecef;
+                border-color: #adb5bd;
+            }
+
+            &.active {
+                background-color: #ffc107; // Màu vàng cam khi được chọn
+                border-color: #ffc107;
+                color: #212529;
+                box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+            }
+        }
+    }
+
+    // Nút Lưu thông tin
+    .btn-save-schedule {
+        width: 180px;
+        padding: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        border-radius: 6px;
+        background-color: #007bff;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+        transition: all 0.3s;
+
+        &:hover {
+            background-color: #0069d9;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 10px rgba(0, 123, 255, 0.3);
+        }
+    }
+}
+
+// Tùy chỉnh riêng cho DatePicker để trông xịn hơn
+.form-control.flatpickr-input {
+    background-color: white !important;
+    cursor: pointer;
+}

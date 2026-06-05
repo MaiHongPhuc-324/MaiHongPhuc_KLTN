@@ -1,0 +1,132 @@
+.section-share.section-outstanding-doctor {
+    background-color: #ffffff;
+    /* Nới rộng padding dưới để bao phủ hết phần tên và chuyên khoa của bác sĩ */
+    padding: 30px 0 60px 0;
+    height: auto;
+
+    .section-container {
+        margin: 0 100px;
+
+        .section-header {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .title-section {
+                font-size: 22px;
+                font-weight: 600;
+                color: #333;
+            }
+
+            .btn-section {
+                padding: 10px 15px;
+                border: none;
+                outline: none;
+                background-color: #ebebeb;
+                color: #333;
+                cursor: pointer;
+                text-transform: uppercase;
+
+                &:hover {
+                    background-color: #d4d4d4;
+                }
+            }
+        }
+
+        .section-body {
+            .slick-slider {
+                margin: 0 -10px;
+            }
+
+            .section-customize {
+                padding: 0 10px;
+                outline: none;
+
+                // Khung viền bọc quanh bác sĩ
+                .customize-border {
+                    padding: 20px 10px;
+                    border: 1px solid transparent; // Tránh nhảy khung khi hover
+                    transition: all 0.3s ease;
+                    cursor: pointer;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+
+                    &:hover {
+                        /* Khi di chuột vào sẽ nổi khối màu trắng giống các trang chuyên nghiệp */
+                        background-color: white;
+                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                        border-radius: 8px;
+                        transform: translateY(-5px);
+                    }
+                }
+
+                // Khung chứa ảnh
+                .outer-bg {
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    margin-bottom: 15px;
+                }
+
+                .bg-image.section-outstanding-doctor {
+                    width: 150px; // Nới kích thước ảnh bác sĩ to lên cho cân đối
+                    height: 150px;
+                    border-radius: 50%; // Giữ ảnh hình tròn
+                    background-position: center center;
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                    background-color: #eee;
+                }
+
+                // Phần chữ bên dưới
+                .position {
+                    text-align: center;
+
+                    // Dòng tên bác sĩ
+                    div:first-child {
+                        font-size: 16px;
+                        font-weight: 600;
+                        color: #333;
+                        margin-bottom: 5px;
+                        /* Cắt chữ nếu tên quá dài */
+                        display: -webkit-box;
+                        -webkit-line-clamp: 1;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                    }
+
+                    // Dòng chuyên khoa (Cơ xương khớp)
+                    div:last-child {
+                        font-size: 14px;
+                        color: #666;
+                        font-weight: 400;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Responsive cho màn hình nhỏ
+@media (max-width: 1024px) {
+    .section-share.section-outstanding-doctor .section-container {
+        margin: 0 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-share.section-outstanding-doctor {
+        padding: 20px 0 40px 0;
+
+        .section-container {
+            margin: 0 15px;
+
+            .bg-image.section-outstanding-doctor {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    }
+}

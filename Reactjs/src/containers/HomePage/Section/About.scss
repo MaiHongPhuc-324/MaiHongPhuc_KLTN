@@ -1,0 +1,52 @@
+.section-share.section-about {
+    border-top: 1px solid #eee;
+    background-color: #fff;
+    /* Dịch toàn bộ section xuống một chút */
+    padding: 40px 0 60px 0;
+
+    .section-container {
+        margin: 0 100px;
+        display: flex;
+        flex-direction: column;
+
+        .section-about-header {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .section-about-content {
+            display: flex;
+            gap: 20px;
+
+            .content-left {
+                width: 60%;
+                /* Bo góc và đổ bóng nhẹ cho video chuyên nghiệp */
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            .content-right {
+                width: 40%;
+                padding-top: 10px;
+
+                p {
+                    font-size: 15px;
+                    line-height: 1.6;
+                    color: #555;
+                    font-style: italic;
+                    text-align: justify;
+                }
+            }
+        }
+    }
+}
+
+/* Tablet và Mobile */
+@media (max-width: 1024px) {
+    .section-share.section-about .section-container {
+        margin: 0 40px;
+    }
+}

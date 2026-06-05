@@ -1,0 +1,112 @@
+.manage-clinic-container {
+    padding: 20px 60px;
+    background-color: #f5f7fb; // Nền xám nhạt giúp nổi bật các khối nội dung
+    min-height: 100vh;
+
+    .ms-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #2d3436;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        text-align: center;
+        letter-spacing: 2px;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            border-radius: 2px;
+        }
+    }
+
+    .add-new-clinic {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); // Tạo khối Card chuyên nghiệp
+
+        .form-group {
+            margin-bottom: 20px;
+
+            label {
+                font-weight: 600;
+                color: #444;
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            input.form-control {
+                border-radius: 6px;
+                border: 1px solid #ddd;
+                padding: 10px 15px;
+                transition: all 0.3s;
+
+                &:focus {
+                    border-color: #3498db;
+                    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.2);
+                    outline: none;
+                }
+            }
+
+            .form-control-file {
+                margin-top: 5px;
+                cursor: pointer;
+            }
+        }
+
+        // Tối ưu hóa khu vực soạn thảo nội dung
+        .col-12 {
+            margin-top: 15px;
+
+            .rc-md-editor {
+                border-radius: 8px;
+                border: 1px solid #ddd;
+                overflow: hidden;
+            }
+        }
+
+        // Nút Save với màu sắc đồng bộ
+        .btn-save-clinic {
+            width: 160px;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #f39c12; // Sử dụng màu cam chuẩn cho hành động Save
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(243, 156, 18, 0.2);
+
+            &:hover {
+                background-color: #e67e22;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(243, 156, 18, 0.3);
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+        }
+    }
+}
+
+// Responsive cho Tablet và Mobile
+@media (max-width: 768px) {
+    .manage-clinic-container {
+        padding: 15px;
+
+        .add-new-clinic {
+            padding: 20px;
+        }
+    }
+}
